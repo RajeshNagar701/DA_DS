@@ -64,12 +64,21 @@ print("Testing Data:", X_test.shape)
 
 #Step 6: Create Decision Tree Model
 model = DecisionTreeClassifier(
-    criterion='gini',
+    criterion='gini',   
     max_depth=4,
     min_samples_split=5,
     min_samples_leaf=2,
     random_state=42
 )
+
+# criterion  :        Method used to measure split quality
+# max_depth  :        Maximum depth of the tree
+# min_samples_split : Minimum records required to split a node
+# min_samples_leaf :  Minimum records required in a leaf
+# max_leaf_nodes  :   Maximum number of leaf nodes
+# random_state   :    you get the same split every time,
+
+
 
 
 #Step 7: Train Model

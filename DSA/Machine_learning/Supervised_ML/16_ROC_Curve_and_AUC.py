@@ -12,10 +12,12 @@ The model predicts:
 What is ROC Curve?
 ROC stands for Receiver Operating Characteristic.
 
-A ROC Curve is a graph used to evaluate the performance of a binary classification model at different classification thresholds.
+A ROC Curve is a graph used to evaluate the performance of a binary classification model 
+at different classification thresholds.
 
 
 What is AUC?
+
 AUC stands for Area Under the Curve.
 
 It calculates the area under the ROC curve.

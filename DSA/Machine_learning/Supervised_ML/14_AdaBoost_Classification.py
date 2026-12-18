@@ -1,10 +1,12 @@
 """
 2. What is Boosting?
-Boosting is an Ensemble Learning technique that combines multiple weak learners to create a strong predictive model.
+Boosting is an Ensemble Learning technique that 
+    combines multiple weak learners to create a strong predictive model.
 
 A weak learner is a model that performs only slightly better than random guessing on a particular learning task.
 
-Boosting trains models sequentially. Each new model tries to improve on the mistakes or errors made by the previous models.
+Boosting trains models sequentially. 
+    Each new model tries to improve on the mistakes or errors made by the previous models.
 
 
 What is AdaBoost?

@@ -95,7 +95,7 @@ print("Testing data:", X_test.shape)
 
 #Step 7: Create Random Forest Model
 model = RandomForestClassifier(
-    n_estimators=100,
+    n_estimators=100, # how many tree
     max_depth=5,
     random_state=42
 )

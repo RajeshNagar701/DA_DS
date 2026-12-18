@@ -1,9 +1,4 @@
 Data Science => 
-	collecting data
-	cleaning data
-	analyzinng data
-	data visualization
-	prediction & Decision making
 
 DA => COLLECTING DATA & ANALYZING DATA 
 ML => LEARNING FROM DATA
@@ -23,35 +18,14 @@ DS LIFECYCLE
  => Monitoring & Maintenance
 
 
+======================================================================================
+
 Machine Learning => Branch of AI
-  	LEARN FROM DATA AND MAKE PREDICTIONS & DECISIONS 
 
-Types of Machine Learning
-		There are three main types:
-		- Supervised Learning
-		- Unsupervised Learning
-		- Reinforcement Learning
-
-Type of Machine Learning
-
-	1) SuperVised : Machine learn from labeled data
+	Collecting data & LEARN FROM DATA AND MAKE PREDICTIONS & DECISIONS 
 	
-		Linear Regression
-		Logistic Regression
-		Decision Tree
-		Random Forest
-
-		
-	2) Unsupervised : Machine learn from withaout predefined lables
-	   Finding Hidden Pattern
-
-		K-Means Clustering
-		Hierarchical Clustering
-		DBSCAN
-	 
+	Machine Learning Lifecycle
 	
-   
-Machine Learning Lifecycle
 	Data Collection
 	Data Cleaning
 	Data Preprocessing
@@ -62,33 +36,66 @@ Machine Learning Lifecycle
 	Overfitting/underfitting
 	Model Evalution
 
+Type of Machine Learning 
 
+	1) Supervised Learning => Regression / Classification     
+	2) Unsupervised Learning => Clustering / Dimensionality Reduction	
+	3) Reinforcement Learning =>  Used in robotics, game-playing agents
+
+
+	1) SuperVised : Machine learn from labeled data  
+	
+		Regression 
+		    1) simple Linear Regression     expeirence high - salary high  => state line graph
+		    2) multi Linear Regression	    Flat price -> bedroom bathroom balcony sqrft => state line graph
+		    3) Polynomial Regression        No relationship / Exa:  buy mobile & drink juice => round curve 
+
+		Clasification 
+			1) Logistic Regression      classification (0/1 yes/No) spam/not spam 
+			2) KNN -> Distance based Learning  
+			3) NAIVE BAYES CLASSIFICATION  : conditional => word "offer" spam/not spam  
+			4) Decision Tree 	    nested branch => stude pass -> as per study hours	
+			5) Random Forest            multiple tree -> combines their predictions to produce a final result
+
+		
+	2) Unsupervised : Machine learn from withaout predefined lables
+	   Finding Hidden Pattern
+
+		K-Means Clustering
+		Hierarchical Clustering
+		DBSCAN
+	 
+	
+  
 
 1) Data Preprocessing (Cleaning & convert into Suitable format for ML)
 	
 	missing value ,isNull, dropna(Remove Mising value), Fillna(Fill null value)
 	
 	Encoding : convert categorical data in Numerical value
+		   pd.get_dummies() convert cate to numeric
 			
-	Feature Scaling: Convert numerical values into a common scale.
+	Feature Scaling : (In one Range )is the process of converting numerical features into a similar range 	
+	Feature Scaling:  Convert numerical values into a common scale.
 		Normalization : Min-Max 0 to 1
 		Standardization : Uses mean and standard deviation
-		
+			
 
-	Feature Selection: Select the most useful columns for machine learning.
-	
+	Feature Selection: Select the most useful columns for machine learning.		
+			   x value & y value,
+
 		Correlation : Finds relationships between numerical variables
 		SelectKBest  : Selects top K important features
 		RFE : Removes less important features recursively
 		Feature Importanc: Measures feature contribution in supported models
 
-
+		k=2     # This tells Python to select only two feature
 	
 	Outlier Detection: Identify unusually high or low values in a dataset.
-		IQR =Q1-Q3  : Interquartile Range
-
-		Handel Outliers: 
-
+		Detect Outlier by : IQR =Q1-Q3  : Interquartile Range
+			1. Remove Outliers
+			2. Cap Outliers (Capping) 
+			3. Transform Data 
 
 
 ====================================================================
@@ -115,9 +122,16 @@ Simple Linear Regression : supervised machine learning
 		    algorithm that predicts 
 		    one dependent variable using 
 		    one independent variable
-                    1 var       - 1 var 
+                    
+		    1 var       - 1 var 
 		    experience 	-  salary 
-
+	
+		Split Training and Testing Data
+		    test_size=0.2,   # 20% of dataSet for testing 
+    		    random_state=42  # you get the same split every time,
+                     		     # provided the input data and its order remain unchanged.
+		
+		
 
 Multiple Linear Regression : predict one continuous 
 			   numerical output using two or more 
@@ -130,7 +144,8 @@ Multiple Linear Regression : predict one continuous
 
 Polynomial Regression : predict continuous numerical values
 			when the relationship between 
-			input and output is nonlinear.
+			input and output is nonlinear (No relation between data & output).
+			Exa : Mobile purchas & Drink juice
 
 	
 	Linear   			VS     		Polynomial 
@@ -144,40 +159,58 @@ Polynomial Regression : predict continuous numerical values
 Problem In Machine Learning 
 
 	Overfitting                 vs   Underfitting
-	training accuracy High   	 training accuracy high
+	training accuracy High   	 training accuracy low
 	Testing accuracy  Low		 Testing accuracy  Low
 	
 	So Good Fit Perfect : MSE: 0.75 between 0 to 1
 
 
-Standard Scaller : 
-
 
 Model Evaluation : How accurate Model Perform
+================
+	Regression evaluation metrics:
 
-	Common evaluation metrics:
-	Metric			Purpose
-	Accuracy		Correct predictions percentage
-	Precision		Correct positive predictions
-	Recall			How many actual positives were found
-	F1 Score		Balance between precision and recall
-	MAE			Average(MEAN) absolute prediction error
-	MSE			Average (MEAN) squared prediction error
-	RMSE – 			Root Mean Squared Error
-	R² Score		How well a regression model explains variation
+		• Loss Function. Measures the error for a single training example.
+		• Cost Function. Measures the average error across the entire training datase
+	
+		MAE			Average(MEAN) absolute prediction error
+		MSE			Average (MEAN) squared prediction error
+		RMSE – 			Root Mean Squared Error
+		R² Score		How well a regression model explains variation
+	
+	
+	Clasification evaluation metrics
 
+		Confusion Matrix        Table used to evaluate the performance of a classification model
+					TP TN FP FN   True positive/nagative  false positive/nagative
 
+		Accuracy		Correct predictions percentage
+		Precision		Correct positive predictions
+		Recall			How many actual positives were found
+		F1 Score		Balance between precision and recall
+	
 
+==========================================================================
 
-Regularization Techniques  : Reduce Model Complexxity and prevent overfitting
-			    Remove unnecessarily large value  
-			    kam vagar ni column hatavi devi 
+Regularization Techniques  :Reduce Model Complexxity and prevent overfitting
+==============			    
+			    Remove unnecessarily large value / column 
+ Reduce : overfitting 
+ 
+	Make panelties to Model & Keep coefficients smaller  / rem
 			
 			Types of Regularization
-			L1(0), L2(towards 0), L1+L2
 
+			L1(0), Add 0 to feature so coefficients zero.
+				remove feature from model
+			L2(towards 0), make near 0 
+			L1+L2   
+	
+			
+===========================================================================
 
-Classification 
+Classification
+============== 
 	1) Logistic Regression (Yes/No)(0-1) : solve classification problems/ Pridict Class probablities .
 	
 		it is primarily used for classification (0/1 yes/No).
@@ -188,119 +221,173 @@ Classification
 
 		Sigmoid Function : Sigmoid Function to convert a numerical 
   				   output into a probability between 0 and 1
+			0.3 fail
+			0.5 default
+  			0.7 pass
 
 		Type of Logistic Regression
 			1)Binary Logistic Regression  : e.g. Pass/Fail
 			2)Multinomial Logistic Regression : e.g. Red/Blue/Green.
 			3)Ordinal Logistic Regression : e.g. Poor/Average/Good/Excellent.
 
-	2) K-NEAREST NEIGHBORS CLASSIFICATION  (KNN)
+	2) K-NEAREST NEIGHBORS CLASSIFICATION  (KNN) (Yes/No)
+		
 		predicts the class of a new data point by checking the 
 		classes of its nearest neighboring data points.
 		
+		By : Euclidean Distance (Licidean method)
 		Feature Scaling in KNN : distance calculations
-	
 		
+		k=3 3 near value of distance
+
+	Exa : Barby Movie -> action , drama , comedy 			
+		     	
 	
 	2)NAIVE BAYES CLASSIFICATION : calculates the probability
 	 			of an event based on previously available information.
 				& conditionally word "Offer".
+	
+		Bayes' Theorem and predicts a class using probabilities.
 
 		Exa : Detect email spam/Not  "offer" "Free" words  
-
+		
+		Class	Probability
+		Spam		90%
+		Not Spam	10%
 		
 		GaussianNB       Continuous numerical    Exa: Height, Age
 		MultinomialNB    Counts or frequencies   Exa: Word counts
-		BernoulliNB	 Binary features         Exa: Word present/absent
+		BernoulliNB	 Binary features (0 or 1)Exa: Word present/absent
 	
 
 	3)Decision Trees/One Tree: ML algorithm used for both classification and regression.
 
-		Decision Tree works like a flowchart. It asks questions about input
-		features and follows branches until it reaches a final prediction.
+		Decision Tree works like a flowchart. 
+		It asks questions about input features 
+		and follows branches until it reaches a final prediction.
 		
+		Root Node -> Decision node -> Leaf Node
+
 		Example: Student Pass/Fail Prediction dipend on study hours
 
+
 		Make group of dataset (split) and make tree by nested & final result get-> 
-	
 		Proper selection class (Make proper group of Selection)
+			
 			=> Gini Impurity : measures how mixed the classes are in a group of data
 			=> Entropy : measures the uncertainty or disorder in a dataset.
+			=> Information Gain : measures tells us how useful a feature is for separating classes
 		
-			Information Gain : measures tells us how useful a feature is for separating classes
-	
-	4) Random Forest/ (Multiple Tree) Algorithm : Machine Learning algorithm used for classification and regression.
-		creates multiple Decision Trees and combines their predictions to produce a final result.
-			
+		Pruning : reducing unnecessary branches from a decision tree
 
+	4) Random Forest/ (Multiple Tree) Algorithm : Machine Learning algorithm used for classification and regression.
+		
+		     =>Creates multiple Decision Trees and combines their predictions to produce a final result.
+			
+			model = RandomForestClassifier(
+    				n_estimators=100, # how many tree
+    				max_depth=5,
+    				random_state=42
+			)
+		# Explanation:
+			# - n_estimators=100: 	Creates 100 Decision Trees.
+			# - max_depth=5: 	Limits each tree's depth.
+			# - random_state=42: 	Makes the experiment reproducible.
+
+=============================================================================================================
+
+
+	partition / boundary thats called Hyperplane
 
 	5)Support Vector Machines (SVM)  : It finds the best boundary that separates different 
 					    classes of data.
+				
+	partition of two group & make margine 
 
 				This boundary is called a Hyperplane
-					Find Possible Boundaries
+					
+				Find Possible Boundaries
 					Support Vectors
-					Margin	
+					High Margin	
 		trype : 
 			1)Linear SVM   : Straight boundary
 			2)Non-Linear SVM  : Flexible boundary
 
 
-Ensemble Learning : combines multiple Machine Learning models to improve prediction performance.
+==========================================================================================
 
+improve performance of model
+
+Ensemble Learning : combines multiple Machine Learning models to improve prediction performance.
+=================		
 		
 		Bagging :Models train independently on different samples   =>Random Forest
-		Boosting :Models train sequentially to improve errors  => 
+		Boosting :Models train sequentially to improve errors  => Decistion Tree
+	
+			 combines multiple weak learners to create a strong predictive model.
 			 
 			 AdaBoost: combines multiple weak learners to create a strong learner.
 			 Gradient Boosting Machine (GBM) :  is an ensemble learning algorithm that builds models sequentially.
 			        predict => calculate Errror => Train New Tree => Update Prediction => Repeat Process
 
 		Stacking :Combines predictions using another model => Stacking Classifier
+=====================================================================================================
+
+
+Model Evaluation (Algoritham , ROC/AUC , Cross Validation , Hyperparameter(Setting))
+=================	
+
+	Regression evaluation metrics:
+
+		• Loss Function. Measures the error for a single training example.
+		• Cost Function. Measures the average error across the entire training datase
 	
-Model Evaluation 
-
-Classification Evaluation Metrics : we need to check how well it predicts the correct class.
-			model makes predictions, but how do we know whether those predictions are correct?	 
-
-	Common evaluation metrics:
-	Metric			Purpose : table used to evaluate the performance
-	Accuracy		Measures correctness of positive predictions
-	Precision		Measures how many actual positives are found
-
-	Recall			How many actual positives were found
+		MAE			Average(MEAN) absolute prediction error
+		MSE			Average (MEAN) squared prediction error
+		RMSE – 			Root Mean Squared Error
+		R² Score		How well a regression model explains variation
 	
-	F1 Score 		Balance between precision and recall
-	MAE			Average(MEAN) absolute prediction error
-	MSE			Average (MEAN) squared prediction error
-	RMSE – 			Root Mean Squared Error
-	R² Score		How well a regression model explains variation
+	
+	Clasification evaluation metrics
+
+		Confusion Matrix        Table used to evaluate the performance of a classification model
+					TP TN FP FN   True positive/nagative  false positive/nagative
+
+		Accuracy		Correct predictions percentage
+		Precision		Correct positive predictions
+		Recall			How many actual positives were found
+		F1 Score		Balance between precision and recall
  	
 
 
-	ROC & AUC : 
+ Graph 
+ROC & AUC : graph present of model evalute clasification 
 
-	ROC 	   (Receiver Operating Characteristic.): graphical representation used to evaluate how well a classification 
+	ROC  0 to 1 (Receiver Operating Characteristic.): 
+		    graphical representation used to evaluate how well a classification 
 		    model distinguishes between two classes.
-	           => A graph
+	      
+	=> Create graph for evaluate
 		   curve plot : TPR : True Positive Rate
-				FPR : Lalse Positive Rate
+				FPR : False Positive Rate
 
 		Threshold : used to convert predicted probabilities into class labels.
 		  0.5 =>  1
 		  0.4 =>  0
 		  0.7 =>  1		
 		
-	AUC	    (Area Under the Curve) :  ability of a classification model to distinguish between positive and negative classes 
-		    AUC ranges between 0 and 1.	
-		     => A numerical scor
+	AUC	(Area Under the Curve) :  ability of a classification model to distinguish between positive and negative classes 
+		    
+		AUC ranges between 0 and 1 model 
+	
+	=> A numerical score for model model to distinguish between positive and negative
 
 		    0.90 – 1.00   Excellent
 		    0.80 – 0.90   Good
 		    0.70 – 0.80   Fair
 		    0.50 – 0.60   Very poor / close to random
 	
-
+	
 	Cross-Validation : What if our model performs well on one test dataset but 
 			   poorly on another dataset?
 			   
@@ -308,6 +395,7 @@ Classification Evaluation Metrics : we need to check how well it predicts the co
 			   model performs consistently or not.
 	
 		Types of Cross-Validation: 
+			
 			K-Fold Cross-Validation : divides the dataset into K equal
 			Stratified K-Fold  : same class distribution in every fold
 			Leave-One-Out Cross-Validation (LOOCV) : only one record is used for testing,
@@ -315,10 +403,22 @@ Classification Evaluation Metrics : we need to check how well it predicts the co
 			Time Series Cross-Validation : data is arranged chronologically
 		
 
-	
-	Hyperparameter :after selecting an algorithm and training a model, 
+		
+	(Setting)
+	Hyperparameter : after selecting an algorithm and training a model, 
 			we need to improve its performance. 
-		        One way is to adjust its settings before training. These settings are called Hyperparameters.
+		
+			Example :
+				n_neighbors/max_depth/n_estimators	 
+				Learning rate : 
+				Number of trees
+				Maximum tree depth
+				Number of neighbors
+				Regularization strength
+
+		        
+	  		One way is to adjust its settings before training. 
+			These settings are called Hyperparameters.
 	
 			This setting available in every evalution method knn,decision tree etc.. 
 	
@@ -348,25 +448,30 @@ Time Series Analysis :(Time/date matter in Dataset) statistical technique used t
 
 	
 Feature Engineering  : ( Creating useful input features )
-			process of creating new input variables (features) from existing data to 
+		       process of creating new input variables (features) from existing data to 
 		       improve Machine Learning model performance
 	
 
 
 =================================================================================================
-
+	
 Unsupervised ML:  branch of Artificial Intelligence that allows 
 		  computers to learn patterns from data & Pridict
 		  Learns Hidden patterns from unlabeled data
-
+		
 	Examples: 
 	1) Clustering  : means dividing data into groups based on similarity.
 		      
 		K-Means : Divides data into K clusters
-		K-Means uses distance calculations
+		K-Means : uses distance calculations
 
 
 		Hierarchical Clustering : Creates a hierarchy of clusters
+
+						main Group 
+				   group1		         group2
+			   group.a       group.b          group.a      group.a 
+ 
 
 		DBSCAN : 	Groups dense regions and identifies noise points
 				Detecting unusual banking transactions.
@@ -401,10 +506,30 @@ Unsupervised ML:  branch of Artificial Intelligence that allows
 	CLUSTERING EVALUATION
 
 		
-	3) Association Rule Learning : Learning identifies relationships between items in large datasets
+	3) Association Rule Learning : Learning identifies relationships between items in l
+				       arge datasets
+
 		Exa: Customers who buy bread often also buy butter
 
 	
-	
+		
 	
 		
+
+
+	Lenier Regression work
+	
+	desion tree -> work 
+	impuraty
+	gini
+	infor gain
+	
+	tuning -> 
+
+
+
+	
+	
+
+
+	

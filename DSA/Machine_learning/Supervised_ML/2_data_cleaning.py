@@ -35,19 +35,19 @@ print(df)
 
 
 # Step 3: Check missing values
-print(df.isnull().sum())
+print(df.isnull().sum()) 
 
 # Step 4: Fill missing numerical values
 df['Age'] = df['Age'].fillna(
-    df['Age'].median()
+    df['Age'].median()  # set middle value of age   
 )
 
 df['Salary'] = df['Salary'].fillna(
-    df['Salary'].mean()
+    df['Salary'].mean()  # set average value of age
 )
 
 
-# Step 5: Apply Label Encoding
+# Step 5: Apply Label Encoding   set lable in 0 - 1 
 le = LabelEncoder()
 df['Gender_Encoded'] = le.fit_transform(
     df['Gender']

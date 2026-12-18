@@ -17,9 +17,12 @@ instead of depending on just one split.
 
 How does it work?
 Divide the dataset into 5 folds.
+
 In Round 1, use Fold 1 for testing and the remaining 4 folds for training.
 In Round 2, use Fold 2 for testing and the remaining 4 folds for training.
+
 Repeat until every fold has been used once for testing.
+
 Calculate the average performance.
 
 
@@ -86,9 +89,9 @@ models = {
 
 #Step 4: Define Cross-Validation
 cv = StratifiedKFold(
-    n_splits=5,
-    shuffle=True,
-    random_state=42
+    n_splits=5,  # Divide the dataset into 5 equal folds.
+    shuffle=True, # Randomly shuffles the dataset before dividing it into folds.
+    random_state=42  # Ensures the same random shuffling every time
 )
 
 #Step 5: Evaluate All Models

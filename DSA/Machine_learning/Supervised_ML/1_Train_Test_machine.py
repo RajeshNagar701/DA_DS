@@ -4,8 +4,8 @@ Core Machine Learning Concepts are the basic principles used to understand how a
 
 In this session, we will understand:
 - Dataset
-- Features and Target
-- Training and Testing Data
+- Features and Target     x & y
+- Training and Testing Data    testing size =>  test_size=0.2, 20% 
 - Model Training
 - Prediction
 - Overfitting and Underfitting
@@ -43,28 +43,27 @@ df = pd.DataFrame(data)
 
 print(df)
 
-
 # Step 4: Separate Features and Target
 X = df[['Study_Hours']]
-
 y = df['Marks']
 
 # Step 5: Split Training and Testing Data
 
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y,
-    test_size=0.2,
-    random_state=42
+    X, y,            # input & output of dataset
+    test_size=0.2,   # 20% of dataSet for testing 
+    random_state=42  # random_state=42, you get the same split every time,
+                     # provided the input data and its order remain unchanged.
 )
 
 print("Training Records:", len(X_train))
 print("Testing Records:", len(X_test))
 
-# Step 6: Train the Model
+# Step 6: Train the Model by LinearRegression() algoritham 
 
-model = LinearRegression()
+model = LinearRegression()  
 
-model.fit(X_train, y_train)
+model.fit(X_train, y_train)   
 
 print("Model Training Completed!")
 
@@ -81,9 +80,9 @@ print(y_pred)
 # Step 8: Evaluate Model Performance
 mae = mean_absolute_error(y_test, y_pred)
 
-r2 = r2_score(y_test, y_pred)
+r2 = r2_score(y_test, y_pred)  
 
-print("Mean Absolute Error:", mae)
+print("Mean Absolute Error:", mae) 
 
 print("R2 Score:", r2)
 

@@ -2,8 +2,8 @@
 
 What is Multiple Linear Regression?
 
-Multiple Linear Regression is a Supervised Machine Learning algorithm used to predict one continuous numerical output using two or more 
-independent variables (features).
+Multiple Linear Regression is a Supervised Machine Learning algorithm used to predict 
+one continuous numerical output using two or more independent variables (features).
 
 Simple Example: House Price Prediction
 
@@ -80,7 +80,6 @@ print(df)
 
 #Step 4: Separate Independent and Dependent Variables
 X = df[['Area', 'Bedrooms', 'Age']]
-
 y = df['Price']
 
 print("Independent Variables:")
@@ -109,15 +108,14 @@ print("Testing Records:", len(X_test))
 
 
 #Step 6: Create and Train Model : The model learns the relationship between house area, bedrooms, age and price.
-model = LinearRegression()
-
-model.fit(X_train, y_train)
+model = LinearRegression()  # provide model training algoritham
+model.fit(X_train, y_train) # train model
 
 print("Multiple Linear Regression Model Trained!")
 
 
 # Step 7: Display Coefficients and Intercept
-print("Intercept:", model.intercept_)
+print("Intercept:", model.intercept_) 
 
 print("\nCoefficients:")
 
@@ -146,7 +144,6 @@ print(y_test.values)
 
 print("\nPredicted Prices:")
 print(y_pred)
-
 
 
 # Step 9: Predict a New House Price

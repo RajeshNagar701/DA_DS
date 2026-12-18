@@ -44,17 +44,18 @@ print(y)
 # Step 5: Split Training and Testing Data
 # We divide the dataset into two parts:
 # - 80% Training Data
-# - 20% Testing Data
+# - 20% Testing Data :  test_size=0.2
+#  random_state=42   : same split every time & input data and its order remain unchanged.
 
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
-    test_size=0.2,
-    random_state=42
+    test_size=0.2, # 20% of dataSet for testing 
+    random_state=42 # you get the same split every time,
+                    # provided the input data and its order remain unchanged.
 )
 
 print("Training Data:", len(X_train))
-
 print("Testing Data:", len(X_test))
 
 
@@ -65,17 +66,17 @@ print("Testing Data:", len(X_test))
 # - fit() trains the model.
 # - The model learns the relationship between experience and salary.
 
-model = LinearRegression()
+model = LinearRegression()  # creates the model
 
-model.fit(X_train, y_train)
+model.fit(X_train, y_train)  # trains the model.
 
 print("Model Training Completed!")
 
 
 # Step 7: Find Slope and Intercept
-print("Slope:", model.coef_[0])
+print("Slope:", model.coef_[0])  # Stores the learned coefficients (slopes) [0] = Retrieves the first coefficient.
 
-print("Intercept:", model.intercept_)
+print("Intercept:", model.intercept_) 
 
 
 # Therefore, the learned equation is: Salary = 15000 + 5000(Experience)

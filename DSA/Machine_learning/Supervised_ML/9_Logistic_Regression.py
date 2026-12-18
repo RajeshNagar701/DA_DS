@@ -68,9 +68,9 @@ y = df['Result']
 #Step 4: Split Dataset
 X_train, X_test, y_train, y_test = train_test_split(
     X, y,
-    test_size=0.2,
-    random_state=42,
-    stratify=y
+    test_size=0.2,      # 20% test data
+    random_state=42,    # same value in in evert time 
+    stratify=y          # Maintains class distribution. perfect ratio 80:20 
 )
 
 #Step 5: Create and Train Model

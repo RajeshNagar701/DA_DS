@@ -1,6 +1,7 @@
 """
 Introduction to Hyperparameter Tuning
-In Machine Learning, after selecting an algorithm and training a model, we need to improve its performance.
+In Machine Learning, after selecting an algorithm and training a model, 
+we need to improve its performance.
 
 But how can we improve a model?
 
@@ -100,7 +101,6 @@ param_grid = {
 }
 
 #Step 6: Apply GridSearchCV
-
 cv = StratifiedKFold(
     n_splits=5,
     shuffle=True,
@@ -117,7 +117,6 @@ grid_search = GridSearchCV(
 )
 
 grid_search.fit(X_train, y_train)
-
 
 #Step 7: Find Best Parameters
 print("Best Parameters:")
@@ -166,3 +165,15 @@ print(classification_report(y_test, y_pred))
 # cv_results_	    Results of all parameter combinations
 # n_splits_	        Number of cross-validation splits
 
+# Algorithm	            Hyperparameter	                Purpose
+
+# KNN	                n_neighbors	                Number of nearest neighbors
+# Decision Tree	        max_depth	                Maximum tree depth
+# Random Forest	        n_estimators	            Number of trees
+# Random Forest	        max_features	            Features considered for each split
+# SVM	                        C	                    Regularization strength
+# SVM	                        kernel	                Type of decision boundary
+# Logistic Regression	        C	                    Inverse regularization strength
+# AdaBoost	            n_estimators	            Number of weak learners
+# AdaBoost	            learning_rate	            Contribution of each learner
+# Gradient Boosting	    learning_rate	            Contribution of each boosting stage

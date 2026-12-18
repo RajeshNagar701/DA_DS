@@ -25,6 +25,14 @@ KNN follows these steps:
 5. Check their classes.
 6. Predict the majority class.
 
+
+Euclidean Distance
+KNN commonly uses Euclidean Distance to calculate the distance between two points.
+Formula:
+
+d=(x2-x1)2+(y2-y1)2
+
+
 """
 
 # Practical 1: KNN Classification
@@ -104,7 +112,7 @@ print("Testing:", X_test.shape)
 #Step 6: Create KNN Model
 knn_model = make_pipeline(
     StandardScaler(),
-    KNeighborsClassifier(n_neighbors=3)
+    KNeighborsClassifier(n_neighbors=3) # find 3 near neighbors 
 )
 
 #Step 7: Train Model
@@ -145,4 +153,5 @@ else:
     
 # Classroom discussion: What happens if we change n_neighbors=3 to n_neighbors=5 or n_neighbors=7? 
 # Compare the test accuracy and discuss why the result changes.
+
 

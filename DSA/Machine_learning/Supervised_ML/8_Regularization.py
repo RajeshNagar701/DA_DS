@@ -1,19 +1,22 @@
 """
 What is Regularization?
-Regularization is a technique used in Machine Learning to reduce model complexity and help prevent overfitting.
+Regularization is a technique used in Machine Learning to reduce 
+model complexity and help prevent overfitting.
 
 In simple words:
 
-Regularization discourages a model from assigning unnecessarily large values to its coefficients.
+Regularization discourages a model from assigning unnecessarily 
+large values to its coefficients.
 
 Example:
 
 Suppose we build a house price prediction model using 20 input features:
 
-Some features may be unnecessary or less useful. The model might assign very large coefficients to fit the training data too closely.
+Some features may be unnecessary or less useful. 
+The model might assign very large coefficients to fit the training data too closely.
 
-Regularization adds a penalty to the model's objective function to control coefficient sizes.
-
+Regularization adds a penalty to the model's objective function 
+to control coefficient sizes.
 
 Why Do We Need Regularization?
 Consider a model that performs very well on training data but poorly on testing data.
@@ -21,12 +24,12 @@ Consider a model that performs very well on training data but poorly on testing 
 Types of Regularization
 There are three important regularization techniques:
 
-L1
-Lasso Regression
+L1  
+Lasso Regression  : MAKE 0 value of column
 Can shrink some coefficients exactly to zero.
 
 L2
-Ridge Regression
+Ridge Regression  MAKE column value near 0 Exa 0.4 
 Shrinks coefficients toward zero, usually without making them exactly zero.
 
 L1+L2
@@ -122,6 +125,8 @@ models = {
         StandardScaler(),
         Lasso(alpha=1.0, max_iter=10000)
     ),
+    
+    # alpha = 1.0	Stronger regularization => make 0 of unneccessory feature
 
     'ElasticNet': make_pipeline(
         StandardScaler(),

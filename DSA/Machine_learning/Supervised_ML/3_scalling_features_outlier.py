@@ -3,10 +3,15 @@ What is Data Preprocessing Part 2?
 In the previous session, we learned how to handle missing values and convert categorical data into numerical values.
 
 In this session, we will learn three important techniques:
-1. Feature Scaling: Convert numerical values into a common scale.
+1. Feature Scaling: (in one Range) Convert numerical values into a common scale like 0 to 1 .
+        Normalization : Min-Max 0 to 1
+		Standardization : Uses mean and standard deviation
+  
 2. Feature Selection: Select the most useful columns for machine learning.
 3. Outlier Detection: Identify unusually high or low values in a dataset.
+
 These techniques help improve data quality and model performance.
+
 """
 
 # Step 1: Import libraries
@@ -79,7 +84,7 @@ df['Salary_Normalized'] = scaler.fit_transform(
 print(df)
 
 
-# Step 7: Apply Standardization
+# Step 7: Apply Standardization  Uses mean 0 and standard deviation 1
 standard = StandardScaler()
 
 df['Salary_Standardized'] = standard.fit_transform(
@@ -98,7 +103,7 @@ y = df['Salary']
 
 selector = SelectKBest(
     score_func=f_regression,
-    k=2
+    k=2     # This tells Python to select only two feature
 )
 
 selector.fit(X, y)
@@ -106,7 +111,7 @@ selector.fit(X, y)
 selected = X.columns[selector.get_support()]
 
 print("Selected Features:")
-
+    
 print(selected)
 
 

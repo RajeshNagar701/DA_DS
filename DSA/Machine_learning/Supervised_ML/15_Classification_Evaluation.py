@@ -13,12 +13,13 @@ For this, we use Classification Evaluation Metrics.
 Classification evaluation metrics help us measure the performance of a classification model.
 
 Common evaluation metrics:
-1. Confusion Matrix
-2. Accuracy
-3. Precision
-4. Recall
-5. F1-Score
-6. Classification Report
+
+    1. Confusion Matrix
+    2. Accuracy
+    3. Precision
+    4. Recall
+    5. F1-Score
+    6. Classification Report
 
 Python Practical – Classification Evaluation Using Breast Cancer Dataset
 

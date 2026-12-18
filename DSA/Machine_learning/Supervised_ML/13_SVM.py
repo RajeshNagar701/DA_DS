@@ -2,7 +2,12 @@
 
 What is SVM?
 
-SVM is a supervised Machine Learning algorithm that finds a suitable decision boundary to separate different classes.
+SVM stands for Support Vector Machine.
+
+It tries to find the best decision boundary (called a hyperplane) that separates different classes.
+
+SVM is a supervised Machine Learning algorithm that finds a suitable decision boundary 
+to separate different classes.
 """
 
 # Step 2: Import Libraries
@@ -98,10 +103,20 @@ print("Testing data:", X_test.shape)
 model = make_pipeline(
     StandardScaler(),
     SVC(
-        kernel="linear",
+        kernel="linear",  # poly , rbf
         C=1
     )
 )
+
+# kernel="linear" : A kernel determines the type of decision boundary SVM uses.
+# C=1 : C is the regularization parameter. controls the trade-off between a wider margin and classification errors.
+
+    # 1	Balanced setting
+    # Remember:
+    # - Small C → More regularization.
+    # - Large C → Less regularization.
+
+
 # Why use Pipeline?
 
 # The pipeline:
@@ -135,7 +150,6 @@ print("SVM Accuracy:", accuracy)
 print("Accuracy Percentage:", accuracy * 100)
 
 #The actual accuracy depends on the dataset split and model configuration.
-
 
 
 # Step 11: Confusion Matrix
@@ -172,8 +186,11 @@ print(
 )
 
 # Understand these metrics:
+
 # - Precision: How many predicted positive cases were actually positive?
 # - Recall: How many actual positive cases were correctly identified?
 # - F1-score: Harmonic mean of precision and recall.
 # - Support: Number of actual records in each class.
-# Scikit-learn treats class 1 (benign) as the positive class by default for binary metrics. If evaluating malignant cases as positive, explicitly set pos_label=0 or use a suitable label ordering.
+
+# Scikit-learn treats class 1 (benign) as the positive class by default for binary metrics. 
+# If evaluating malignant cases as positive, explicitly set pos_label=0 or use a suitable label ordering.

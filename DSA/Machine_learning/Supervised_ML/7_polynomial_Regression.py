@@ -30,7 +30,7 @@ from sklearn.metrics import mean_squared_error
 from sklearn.metrics import r2_score
 
 #Step 3: Create Dataset
-np.random.seed(42)
+np.random.seed(42) 
 experience = np.arange(1, 21)
 
 salary = (
@@ -83,17 +83,21 @@ print("Testing:", X_test.shape)
 
 #Step 7: Train Linear Regression Model
 
-linear_model = LinearRegression()
-linear_model.fit(X_train, y_train)
+linear_model = LinearRegression()   # model algorithm assign
+linear_model.fit(X_train, y_train)  # train model
 linear_pred = linear_model.predict(X_test)
 
 Step 8: Train Polynomial Regression Model
 poly_model = make_pipeline(
     PolynomialFeatures(degree=2, include_bias=False),
     LinearRegression()
-)
+) 
 
-poly_model.fit(X_train, y_train)
+# With degree 2, it creates an additional squared feature.
+#  input 4 the  4 square i = 16
+
+
+poly_model.fit(X_train, y_train) 
 
 poly_pred = poly_model.predict(X_test)
 
